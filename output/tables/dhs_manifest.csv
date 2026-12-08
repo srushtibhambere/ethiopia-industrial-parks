@@ -1,0 +1,11 @@
+SurveyId,SurveyYear,FileType,FileFormat,FileName,FileDateLastModified,status
+ET2000DHS,2000,Geographic Data,Flat ASCII data (.dat),ETGE42FL.zip,"October, 16 2019 15:48:26",downloaded
+ET2000DHS,2000,Individual Recode,Stata dataset (.dta),ETIR41DT.ZIP,"June, 16 2011 12:11:35",downloaded
+ET2005DHS,2005,Geographic Data,Flat ASCII data (.dat),ETGE52FL.zip,"April, 24 2017 10:39:28",downloaded
+ET2005DHS,2005,Individual Recode,Stata dataset (.dta),ETIR51dt.zip,"August, 12 2009 14:27:45",downloaded
+ET2011DHS,2011,Geographic Data,Flat ASCII data (.dat),ETGE61FL.ZIP,"April, 06 2012 15:30:23",downloaded
+ET2011DHS,2011,Individual Recode,Stata dataset (.dta),ETIR61DT.ZIP,"June, 18 2012 10:12:18",downloaded
+ET2016DHS,2016,Geographic Data,Flat ASCII data (.dat),ETGE71FL.ZIP,"September, 05 2017 11:49:15",downloaded
+ET2016DHS,2016,Individual Recode,Stata dataset (.dta),ETIR71DT.ZIP,"September, 25 2019 09:31:34",downloaded
+ET2019DHS,2019,Geographic Data,Flat ASCII data (.dat),ETGE81FL.ZIP,"April, 29 2021 13:09:58",downloaded
+ET2019DHS,2019,Individual Recode,Stata dataset (.dta),ETIR81DT.ZIP,"May, 01 2021 16:51:58",downloaded

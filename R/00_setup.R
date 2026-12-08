@@ -35,7 +35,7 @@ cfg <- list(
 
   # Analysis settings
   country_code = "ET",                    # DHS code for Ethiopia
-  survey_years = c(2000, 2005, 2011, 2016, 2019),
+  survey_years = c(2000, 2005, 2011, 2016, 2019, 2024),  # 2024 = 2024-25 EDHS (fieldwork Aug 2024-Apr 2025)
   band_breaks  = c(0, 50, 100, 150, 200, Inf),          # km
   band_labels  = c("0-50 km", "50-100 km", "100-150 km",
                    "150-200 km", "200+ km"),
