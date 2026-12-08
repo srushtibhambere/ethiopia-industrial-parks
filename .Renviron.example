@@ -1,0 +1,4 @@
+# Copy to .Renviron (git-ignored) OR set these as Onyxia secrets.
+DHS_EMAIL=your.email@institution.edu
+DHS_PASSWORD=your-dhs-password
+DHS_PROJECT=Industrial parks, female employment and fertility in Ethiopia

@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Blocks any commit that stages DHS-like data files or credentials.
+blocked=$(git diff --cached --name-only | grep -Ei \
+  '(^data/|\.(dta|sav|sas7bdat|dat|zip|rds|shp|shx|dbf)$|\.Renviron$|rdhs\.json$)' \
+  | grep -v '^data/\.gitkeep$' || true)
+if [ -n "$blocked" ]; then
+  echo "COMMIT BLOCKED: these files look like DHS data or credentials:"
+  echo "$blocked"
+  echo "Unstage them with: git restore --staged <file>"
+  exit 1
+fi

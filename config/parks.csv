@@ -1,0 +1,17 @@
+park_id,park_name,type,year_open,lat,lon,precision,source
+1,Eastern Industrial Park,Private,2008,8.772838,38.916237,A,RCT paper coordinates
+2,Bole Lemi I,Public,2014,8.971450,38.856808,B,latlong.net
+3,Velocity Park,Private,2015,13.495794,39.410267,C,Mekelle point from RCT paper used as stand-in (Velocity is in Mekelle)
+4,Hawassa Industrial Park,Public,2016,7.067191,38.492913,A,RCT paper coordinates
+5,Huajian Industrial Park,Private,2016,8.961600,38.727500,C,Nifas Silk-Lafto sub-city centre (park is at Lebu)
+6,Kombolcha Industrial Park,Public,2017,11.109916,39.716948,A,RCT paper coordinates
+7,Mekelle Industrial Park,Public,2018,13.495794,39.410267,A,RCT paper coordinates
+8,Adama Industrial Park,Public,2018,8.512299,39.303210,A,OSM way 1090798705 (map.et)
+9,Jimma Industrial Park,Public,2018,7.667000,36.833000,C,Jimma town centre (Wikipedia)
+10,Debre Birhan Industrial Park,Public,2019,9.628186,39.500080,A,OSM way 1249712685 (map.et)
+11,Dire Dawa Industrial Park,Public,2019,9.601458,41.881819,P,RCT paper coordinates (17 km E of IPDC park site 9.621202/41.727443)
+12,Bahir Dar Industrial Park,Public,2020,11.593640,37.390770,C,Bahir Dar town centre
+13,CCCC Arerti Industrial Park,Private,2020,8.930000,39.420000,C,Arerti town (GeoNames)
+14,CCECC Dire Dawa Industrial Park,Private,2021+,9.624505,41.806613,A,OSM way 931428405 (map.et)
+15,Bole Lemi II Industrial Park,Public,2021+,8.971450,38.856808,C,Bole Lemi I point (adjacent)
+16,Semera Industrial Park,Public,2021+,11.792220,41.008610,C,Semera town centre (Wikipedia)
