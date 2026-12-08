@@ -158,6 +158,11 @@ women_df <- dplyr::bind_rows(lapply(women, function(w)
                 dplyr::select(w, wid, survey_year, v001, wt, region, urban, v013, v208))) |>
   dplyr::left_join(clusters, by = c("survey_year", "v001" = "cluster"))
 
+# Saved for later scripts (04_tfr_by_cohort.R) so they don't re-read the IR files.
+saveRDS(women_df, file.path(cfg$dir_interim, "women_v208.rds"))
+s3_push(file.path(cfg$dir_interim, "women_v208.rds"),
+        file.path(cfg$dir_interim, "women_v208.rds"))
+
 # Birth-history components for the DHS method (60-month window)
 comp60 <- purrr::map_dfr(women, ~ attach_vars(components(.x, cfg$tfr_period), .x)) |>
   dplyr::left_join(clusters, by = c("survey_year", "v001" = "cluster"))
