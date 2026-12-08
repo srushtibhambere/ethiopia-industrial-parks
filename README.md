@@ -1,8 +1,7 @@
 # Industrial parks and fertility in Ethiopia
 
 Macro complement to the factory-jobs RCT (Kotsadam, Pieters, Rossi, Villanger,
-Zipfel & Getahun, CEPR DP 22030). Step 1: five-year TFR by DHS wave for women
-living 0–50, 50–100, 100–150, 150–200 and 200+ km from the nearest industrial park.
+Zipfel & Getahun, CEPR DP 22030). 
 
 ## Structure
 | Folder | Contents | On GitHub? |
