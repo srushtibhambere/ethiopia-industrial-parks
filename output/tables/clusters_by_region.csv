@@ -1,0 +1,35 @@
+region_gps,2011,2016,2019,2024,2000,2005
+Addis Ababa,54,56,25,54,0,0
+Afar,0,0,25,52,0,0
+Afar Region,48,53,0,0,0,0
+Amhara,0,0,35,67,0,0
+Amhara Region,72,71,0,0,0,0
+Benishangul Gumuz,48,50,0,0,0,0
+Benishangul-Gumuz,0,0,25,50,0,0
+Central Ethiopia,0,0,0,60,0,0
+Dire Dawa,42,44,25,42,0,0
+Gambela,0,0,25,0,0,0
+Gambella,46,50,0,45,0,0
+Harari,42,44,25,40,0,0
+Oromia,0,0,35,79,0,0
+Oromiya Region,75,74,0,0,0,0
+SNNPR,72,71,35,0,0,0
+Sidama,0,0,0,60,0,0
+Somali,37,67,25,60,0,0
+South Ethiopia,0,0,0,62,0,0
+South West Ethiopia,0,0,0,56,0,0
+Tigray,0,0,25,70,0,0
+Tigray Region,60,63,0,0,0,0
+addis,0,0,0,0,51,0
+addis abeba,0,0,0,0,0,50
+afar,0,0,0,0,0,35
+affar,0,0,0,0,33,0
+amhara,0,0,0,0,76,80
+ben-gumz,0,0,0,0,38,30
+dire dawa,0,0,0,0,35,30
+gambela,0,0,0,0,35,29
+harari,0,0,0,0,34,30
+oromiya,0,0,0,0,84,83
+snnp,0,0,0,0,70,84
+somali,0,0,0,0,33,34
+tigray,0,0,0,0,50,50
