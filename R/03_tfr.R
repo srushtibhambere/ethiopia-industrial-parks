@@ -62,7 +62,7 @@ read_ir <- function(file_name, year) {
   if (length(dta) == 0) stop("No .dta inside ", zip[1])
 
   d <- haven::read_dta(dta[1], col_select = c(dplyr::any_of(
-         c("v001", "v005", "v008", "v011", "v013", "v024", "v025", "v208")),
+         c("v001", "v005", "v008", "v011", "v013", "v024", "v025", "v201", "v208")),
          dplyr::starts_with("b3_")))
   d |>
     dplyr::mutate(
@@ -70,7 +70,7 @@ read_ir <- function(file_name, year) {
       region      = as.character(haven::as_factor(v024)),
       urban       = as.integer(haven::zap_labels(v025)) == 1,
       wt          = as.numeric(v005) / 1e6,
-      dplyr::across(c(v001, v008, v011, v013, v208, dplyr::starts_with("b3_")),
+      dplyr::across(c(v001, v008, v011, v013, v201, v208, dplyr::starts_with("b3_")),
                     ~ as.numeric(haven::zap_labels(.x)))
     ) |>
     dplyr::select(-v005, -v024, -v025) |>
@@ -154,11 +154,27 @@ clusters <- readRDS(file.path(cfg$dir_interim, "cluster_bands.rds")) |>
   dplyr::select(survey_year, cluster, band_main)
 
 # Woman-level file for the v208 method
+# Births in the last n months (0 to n-1 months before the interview, counting
+# the interview month, the same definition as DHS v208/v209), from the birth
+# history. births_12m feeds the one-year TFR in 05_tfr1_ceb.R; births_60m is a
+# check that the birth history reproduces v208.
+births_last <- function(w, n) {
+  b3 <- as.matrix(w[, grep("^b3_", names(w)), drop = FALSE])
+  gap <- w$v008 - b3
+  rowSums(!is.na(gap) & gap >= 0 & gap < n)
+}
 women_df <- dplyr::bind_rows(lapply(women, function(w)
-                dplyr::select(w, wid, survey_year, v001, wt, region, urban, v013, v208))) |>
+                w |>
+                  dplyr::mutate(births_12m = births_last(w, 12),
+                                births_60m = births_last(w, 60)) |>
+                  dplyr::select(wid, survey_year, v001, wt, region, urban, v013,
+                                v201, v208, births_12m, births_60m))) |>
   dplyr::left_join(clusters, by = c("survey_year", "v001" = "cluster"))
 
-# Saved for later scripts (04_tfr_by_cohort.R) so they don't re-read the IR files.
+agree <- round(100 * mean(women_df$births_60m == women_df$v208, na.rm = TRUE), 1)
+log_msg("Birth-history check: births in last 60 months = v208 for ", agree, "% of women")
+
+# Saved for later scripts (04, 05) so they don't re-read the IR files.
 saveRDS(women_df, file.path(cfg$dir_interim, "women_v208.rds"))
 s3_push(file.path(cfg$dir_interim, "women_v208.rds"),
         file.path(cfg$dir_interim, "women_v208.rds"))
