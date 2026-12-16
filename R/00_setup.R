@@ -106,12 +106,22 @@ s3_key <- function(rel) paste(cfg$s3_prefix, sub("^\\./", "", rel), sep = "/")
 s3_push <- function(local, remote_rel = local) {
   if (!s3_ready()) stop("S3 not configured (see setup report).")
   files <- if (dir.exists(local)) list.files(local, recursive = TRUE, full.names = TRUE) else local
+  # A failed backup (usually expired Onyxia credentials) only warns: the
+  # script carries on and its local outputs are still written.
   for (f in files) {
     rel <- if (dir.exists(local)) file.path(remote_rel, sub(paste0("^", local, "/?"), "", f)) else remote_rel
-    ok <- aws.s3::put_object(file = f, object = s3_key(rel), bucket = cfg$s3_bucket,
-                             region = "", multipart = file.size(f) > 50e6,
-                             show_progress = FALSE)
-    if (!isTRUE(ok)) stop("S3 upload failed for: ", f)
+    ok <- tryCatch(
+      suppressMessages(aws.s3::put_object(file = f, object = s3_key(rel), bucket = cfg$s3_bucket,
+                                          region = "", multipart = file.size(f) > 50e6,
+                                          show_progress = FALSE)),
+      error = function(e) FALSE)
+    if (!isTRUE(ok)) {
+      warning("S3 backup failed for ", f, ". Credentials have probably expired: ",
+              "restart the Onyxia service (or refresh them from your account page) and re-run to back up. Local files are fine.",
+              call. = FALSE)
+      log_msg("S3 push FAILED: ", f)
+      return(invisible(FALSE))
+    }
   }
   log_msg("S3 push: ", length(files), " file(s) from ", local)
   invisible(TRUE)
